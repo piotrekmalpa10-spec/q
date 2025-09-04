@@ -1,0 +1,15 @@
+stages:
+  - test
+
+run_tests:
+  stage: test
+  image: python:3.13.0 # Lub inna wersja Pythona
+  before_script:
+    - pip install -r requirements.txt # Instalacja zależności, w tym selenium i pytest
+    - pip install pytest-html # Opcjonalnie, dla lepszych raportów
+  script:
+    - pytest tests/ # Uruchamia wszystkie testy w katalogu 'tests/'
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml # Jeśli pytest generuje raport w formacie JUnit
